@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_main"
+    app:startDestination="@id/feedFragment">
+
+    <!-- Фрагмент ленты -->
+    <fragment
+        android:id="@+id/feedFragment"
+        android:name="ru.ilya_nagibin.myapplication.fragment.FeedFragment"
+        android:label="fragment_feed"
+        tools:layout="@layout/fragment_feed">
+
+        <!-- Действия перехода -->
+        <action
+            android:id="@+id/action_feedFragment_to_newPostFragment"
+            app:destination="@id/newPostFragment"/>
+
+        <action
+            android:id="@+id/action_feedFragment_to_postDetailFragment"
+            app:destination="@id/postDetailFragment"/>
+
+    </fragment> <!-- Закрывающий тег fragment -->
+
+    <!-- Фрагмент деталей поста -->
+    <fragment
+        android:id="@+id/postDetailFragment"
+        android:name="ru.ilya_nagibin.myapplication.fragment.PostDetailFragment"
+        android:label="fragment_post_detail"
+        tools:layout="@layout/fragment_post_detail">
+
+        <!-- Действия перехода -->
+        <action
+            android:id="@+id/action_postDetailFragment_to_newPostFragment"
+            app:destination="@id/newPostFragment"/>
+
+        <action
+            android:id="@+id/action_postDetailFragment_to_feedFragment"
+            app:destination="@id/feedFragment"/>
+
+    </fragment> <!-- Закрывающий тег fragment -->
+
+    <!-- Новый пост -->
+    <fragment
+        android:id="@+id/newPostFragment"
+        android:name="ru.ilya_nagibin.myapplication.fragment.NewPostFragment"
+        android:label="fragment_new_post"
+        tools:layout="@layout/fragment_new_post"/>
+
+</navigation>
